@@ -19,17 +19,53 @@ from torchvision.datasets import ImageFolder
 
 from pipetorch.train import *
 
-
-
-class FixedValidTestSplit:
-    def __init__(self, valid_test_set):
+class FixedValidSplit:
+    def __init__(self, valid_test_set, test_size=0.5, random_state=42):
         self.valid_test_set = valid_test_set
+        self.test_size = test_size
+        self.random_state = random_state
         self.dataset_length = len(self.valid_test_set)
         self.inds = list(range(self.dataset_length))
         self.X = list(map(lambda x: np.copy(self.valid_test_set[x][0]), self.inds))
-        self.y = list(map(lambda x: np.copy(self.valid_test_set[x][1]), self.inds))
-    
+        self.y = list(map(lambda x: np.copy(self.valid_test_set[x][1]), self.inds))  
+        self.X_valid, _, self.y_valid, _ = train_test_split(self.X, 
+                                                            self.y, 
+                                                            test_size=self.test_size, 
+                                                            random_state=self.random_state)
+        
+    def __len__(self):
+                """
+                Returns the lenght of a single split.
+                """
+                return len(self.X_valid)
+            
+    def __getitem__(self, i):
+        X, y = self.X_valid[i], self.y_valid[i]
+        return torch.tensor(X), torch.tensor(y)
 
+class FixedTestSplit:
+    def __init__(self, valid_test_set, test_size=0.5, random_state=42):
+        self.valid_test_set = valid_test_set
+        self.test_size = test_size
+        self.random_state = random_state
+        self.dataset_length = len(self.valid_test_set)
+        self.inds = list(range(self.dataset_length))
+        self.X = list(map(lambda x: np.copy(self.valid_test_set[x][0]), self.inds))
+        self.y = list(map(lambda x: np.copy(self.valid_test_set[x][1]), self.inds))  
+        _, self.X_test, _, self.y_test = train_test_split(self.X, 
+                                                            self.y, 
+                                                            test_size=self.test_size, 
+                                                            random_state=self.random_state)
+        
+    def __len__(self):
+            """
+            Returns the lenght of a single split.
+            """
+            return len(self.X_test)
+        
+    def __getitem__(self, i):
+        X, y = self.X_test[i], self.y_test[i]
+        return torch.tensor(X), torch.tensor(y)
 
 class Bagging:
     def __init__(self, training_dataset):
