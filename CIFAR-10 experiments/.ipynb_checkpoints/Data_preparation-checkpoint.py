@@ -19,6 +19,19 @@ from torchvision.datasets import ImageFolder
 
 from pipetorch.train import *
 
+class FixedValidTestSplit:
+    def __init__(self, valid_test_set):
+        self.valid_test_set = valid_test_set
+        self.dataset_length = len(self.valid_test_set)
+        self.inds = list(range(self.dataset_length))
+        self.X = list(map(lambda x: np.copy(self.valid_test_set[x][0]), self.inds))
+        self.y = list(map(lambda x: np.copy(self.valid_test_set[x][1]), self.inds))
+    
+
+
+
+
+
 class Bagging:
     def __init__(self, training_dataset):
         self.training_dataset = training_dataset
