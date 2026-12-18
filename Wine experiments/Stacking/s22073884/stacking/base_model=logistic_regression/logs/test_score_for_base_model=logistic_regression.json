@@ -1,0 +1,6 @@
+{
+  "base_model": "logistic_regression",
+  "best_tuning_f1": 0.7568386399462343,
+  "cv_f1_mean": 0.7590359472409495,
+  "test_f1": 0.7413127413127413
+}

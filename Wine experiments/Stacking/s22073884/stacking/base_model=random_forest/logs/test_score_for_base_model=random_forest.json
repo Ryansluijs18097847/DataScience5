@@ -1,0 +1,6 @@
+{
+  "base_model": "random_forest",
+  "best_tuning_f1": 0.8251139958786421,
+  "cv_f1_mean": 0.8232029162045624,
+  "test_f1": 0.7984189723320159
+}
